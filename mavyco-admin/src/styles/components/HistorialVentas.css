@@ -1,0 +1,316 @@
+/* === Estilos para HistorialVentas.jsx === */
+
+.historial-ventas {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: white;
+  border-radius: 10px;
+}
+
+.ventas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.ventas-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2937;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.filtros-ventas {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filtro-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filtro-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.tabla-ventas {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.tabla-ventas thead {
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tabla-ventas th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tabla-ventas tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.tabla-ventas tbody tr:hover {
+  background: #f9fafb;
+}
+
+.tabla-ventas td {
+  padding: 1rem;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.numero-venta {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+  width: 50px;
+}
+
+.nombre-producto {
+  font-weight: 600;
+  color: #111827;
+  min-width: 150px;
+}
+
+.badge-categoria {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  word-break: break-word;
+  max-width: 150px;
+}
+
+.cantidad-venta {
+  text-align: center;
+}
+
+.cantidad-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.precio {
+  text-align: right;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.total {
+  text-align: right;
+  font-size: 1rem;
+  color: #059669;
+  font-weight: 700;
+}
+
+.vendedor {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.fecha {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.sin-ventas {
+  padding: 3rem;
+  text-align: center;
+  color: #9ca3af;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sin-ventas svg {
+  opacity: 0.5;
+}
+
+.sin-ventas p {
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.resumen-ventas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.resumen-info {
+  display: flex;
+  gap: 1rem;
+}
+
+.total-registros {
+  font-size: 0.95rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.resumen-total {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border-radius: 6px;
+  border: 2px solid var(--color-primary);
+}
+
+.etiqueta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.monto {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+.loading {
+  padding: 2rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ventas-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .ventas-header h2 {
+    width: 100%;
+  }
+
+  .filtros-ventas {
+    width: 100%;
+  }
+
+  .tabla-ventas th,
+  .tabla-ventas td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .historial-ventas {
+    padding: 1rem;
+  }
+
+  .ventas-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .filtros-ventas {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .filtro-btn {
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .tabla-contenedor {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabla-ventas {
+    min-width: 900px;
+  }
+
+  .tabla-ventas th,
+  .tabla-ventas td {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .resumen-ventas {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+  }
+
+  .resumen-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .monto {
+    font-size: 1.5rem;
+  }
+}
