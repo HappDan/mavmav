@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
-import { FolderPlus, Package, LogOut, PlusCircle, TrendingUp } from 'lucide-react'
+import { FolderPlus, Package, LogOut, PlusCircle, TrendingUp, MessageSquare } from 'lucide-react'
 import { FormularioCategorias } from './components/FormularioCategorias'
 import { FormularioProductos } from './components/FormularioProductos'
 import { TablaProductos } from './components/TablaProductos'
 import { EstadisticasInventario } from './components/EstadisticasInventario'
 import { RegistroSalidas } from './components/RegistroSalidas'
 import { HistorialVentas } from './components/HistorialVentas'
+import { AsistenteVentas } from './components/AsistenteVentas' // Nuevo componente
 import { Notificacion } from './components/Notificacion'
 import Login from './components/Login'
 import { supabase } from './lib/supabase'
@@ -92,11 +93,16 @@ function App() {
       {/* HEADER */}
       <header className="app-header">
         <div className="header-title">
-          <h1>MAVYCO</h1>
+          <h1>Ferreteria</h1>
           <p>Bienvenido, {userName || 'Cargando...'}</p>
         </div>
         
         <div className="header-actions">
+          {/* BOTÓN NUEVO: ASISTENTE IA */}
+          <button onClick={() => setShowModal('ia')} className="btn btn-ia" style={{ backgroundColor: '#8e44ad', color: 'white' }}>
+            <MessageSquare size={18} /> Consultar IA
+          </button>
+
           <button onClick={() => setShowModal('ventas')} className="btn btn-secondary">
             <TrendingUp size={18} /> Ventas
           </button>
@@ -133,15 +139,17 @@ function App() {
         </div>
       </main>
 
-      {/* MODAL */}
+      {/* MODAL MULTIPROPÓSITO */}
       {showModal && (
         <div className="modal-overlay" onClick={handleCloseModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={showModal === 'ia' ? {maxWidth: '800px', width: '90%'} : {}}>
             <button onClick={handleCloseModal} className="btn-close">✕</button>
             
             <div className="modal-header">
               <h2>
-                {showModal === 'ventas' 
+                {showModal === 'ia' 
+                  ? '🤖 Asistente Inteligente de Ventas'
+                  : showModal === 'ventas' 
                   ? 'Historial de Ventas'
                   : showModal === 'categoria' 
                   ? 'Gestionar Estructura' 
@@ -152,7 +160,10 @@ function App() {
               <hr />
             </div>
 
-            {showModal === 'ventas' ? (
+            {/* LÓGICA DE CONTENIDO DEL MODAL */}
+            {showModal === 'ia' ? (
+              <AsistenteVentas />
+            ) : showModal === 'ventas' ? (
               <HistorialVentas />
             ) : showModal === 'categoria' ? (
               <FormularioCategorias />

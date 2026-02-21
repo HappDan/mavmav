@@ -47,7 +47,7 @@ const Login = () => {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1>MAVYCO LOGIN</h1>
+        <h1>Ferre LOGIN</h1>
         
         <form onSubmit={handleLogin} className="login-form">
           <input 
